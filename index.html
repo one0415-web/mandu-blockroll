@@ -48,6 +48,7 @@
   #hudR { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
   #hudMoves { font-size: 15px; font-weight: 800; color: var(--ink); text-shadow: 0 2px 10px rgba(0,0,0,.5); }
   #hudOpt { font-size: 10px; font-weight: 700; color: var(--dim); letter-spacing: .04em; }
+  #hudVer { font-size: 9px; font-weight: 700; color: #5b6a96; letter-spacing: .08em; }
 
   /* ---------- 방향 패드 ---------- */
   #pad {
@@ -175,7 +176,7 @@
   <canvas id="game"></canvas>
   <div id="hud">
     <div id="hudL"><b id="hudTitle">판 1</b><span id="hudTier">튜토리얼</span></div>
-    <div id="hudR"><span id="hudMoves">0수</span><span id="hudOpt">최적 6수</span></div>
+    <div id="hudR"><span id="hudMoves">0수</span><span id="hudOpt">최적 6수</span><span id="hudVer">v1.1</span></div>
   </div>
   <div id="pad">
     <button id="north" data-act="north" aria-label="북쪽으로 굴리기">▲</button>
@@ -193,7 +194,7 @@
 <div id="levels" class="overlay">
   <div class="card">
     <div class="lvl-head">
-      <div><b>만두 블록롤</b><span>80판</span><span class="ver">v1</span></div>
+      <div><b>만두 블록롤</b><span>80판</span><span class="ver" id="lvlVer">v1.1</span></div>
       <span style="margin:0;font-size:11px;color:#7f8fbb">블록을 굴려 골인!</span>
     </div>
     <div class="lvl-grid" id="lvlGrid"></div>
@@ -238,6 +239,7 @@
 
 /* ================= 레벨 데이터 (tools/gen-levels.js 로 생성·BFS 검증, levels.js) ================= */
 /* LEVELS 는 levels.js 에서 정의된다. */
+const VERSION = 'v1.1';
 
 const TIERS = {
   1: { name: '튜토리얼', color: '#5eead4' },
@@ -979,6 +981,9 @@ resize();
 syncSoundBtn();
 loadLevel(progress.last - 1);
 if (!Object.keys(progress.cleared).length) openLevels();
+el('hudVer').textContent = VERSION;
+el('lvlVer').textContent = VERSION;
+document.title = '만두 블록롤 · 80판 · ' + VERSION;
 requestAnimationFrame(frame);
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
