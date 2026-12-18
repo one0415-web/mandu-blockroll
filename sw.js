@@ -1,6 +1,6 @@
 /* 만두 블록롤 서비스워커 - 오프라인 캐시 */
 'use strict';
-const CACHE = 'mandu-blockroll-v1';
+const CACHE = 'mandu-blockroll-v2';
 const ASSETS = [
   './',
   'index.html',

@@ -937,13 +937,30 @@ canvas.addEventListener('pointerdown', function (ev) {
   try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
   ensureAudio();
 });
+// 스와이프 벡터를 화면에 투영된 네 방향과 비교해 가장 가까운 방향을 고른다
+// (만두홀퍼즐과 동일하게 북→남→서→동 순으로 비교: 동점이면 앞쪽이 선택됨)
+function swipeDir(dx, dy) {
+  const vecs = [
+    [3, TILE_W / 2, -TILE_H / 2],   // 북: 오른쪽-위
+    [2, -TILE_W / 2, TILE_H / 2],   // 남: 왼쪽-아래
+    [1, -TILE_W / 2, -TILE_H / 2],  // 서: 왼쪽-위
+    [0, TILE_W / 2, TILE_H / 2]     // 동: 오른쪽-아래
+  ];
+  let best = -1, bestScore = -Infinity;
+  for (const v of vecs) {
+    const len = Math.sqrt(v[1] * v[1] + v[2] * v[2]) || 1;
+    const score = (dx * v[1] + dy * v[2]) / len;
+    if (score > bestScore) { bestScore = score; best = v[0]; }
+  }
+  return bestScore > 4 ? best : -1;
+}
 canvas.addEventListener('pointerup', function (ev) {
   if (!swipe) return;
   const dx = ev.clientX - swipe.x, dy = ev.clientY - swipe.y;
   swipe = null;
-  if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-  if (Math.abs(dx) > Math.abs(dy)) tryMove(dx > 0 ? 0 : 1);
-  else tryMove(dy > 0 ? 2 : 3);
+  if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+  const d = swipeDir(dx, dy);
+  if (d >= 0) tryMove(d);
 });
 canvas.addEventListener('pointercancel', function () { swipe = null; });
 
