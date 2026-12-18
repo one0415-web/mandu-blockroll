@@ -1,0 +1,18 @@
+{
+  "name": "만두 블록롤",
+  "short_name": "블록롤",
+  "description": "블록을 굴려 스위치·다리·균열·포털을 넘으며 골인 구멍에 세워 넣는 3D 퍼즐",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080a16",
+  "theme_color": "#080a16",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
